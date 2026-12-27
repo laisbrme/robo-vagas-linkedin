@@ -44,6 +44,11 @@ TITULO_NAO_PODE_TER = [
 
 ]
 
+# --- Filtro por empresa ---
+EMPRESAS_IGNORADAS = [
+    "Alignerr", "BairesDev"
+]
+
 # --- IA / Groq ---
 MODELO_GROQ = "openai/gpt-oss-120b"  # modelo de LLM para avaliação das vagas
 MAX_CARACTERES_DESCRICAO = 3000   # quanto da descrição da vaga vai para a IA

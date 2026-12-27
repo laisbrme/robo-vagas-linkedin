@@ -5,7 +5,7 @@ import unicodedata
 from pathlib import Path
 
 from buscar_vagas import buscar_vagas
-from config import TITULO_DEVE_TER, TITULO_NAO_PODE_TER
+from config import TITULO_DEVE_TER, TITULO_NAO_PODE_TER, EMPRESAS_IGNORADAS
 
 CACHE = Path("vagas_teste.json")
 
@@ -25,6 +25,10 @@ def contem(titulo, palavra):
 
 
 def passa_no_filtro(vaga):
+    empresa = normalizar(vaga.get("companyName") or "")
+    if any(contem(empresa, e) for e in EMPRESAS_IGNORADAS):
+        return False
+    
     titulo = normalizar(vaga.get("title") or "")
     if any(contem(titulo, p) for p in TITULO_NAO_PODE_TER):
         return False
