@@ -36,6 +36,9 @@ TITULO_NAO_PODE_TER = [
     # tecnologias que você não quer
     "salesforce", "sap", "abap", "protheus", "advpl", "cobol", "delphi", ".net", "php", "android",
     "go", "c#", "php", "ruby", "perl", "pascal", "fortran", 
+
+    "Banco de Talentos",
+
 ]
 
 # --- IA / Groq ---
