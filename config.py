@@ -23,6 +23,9 @@ TITULO_DEVE_TER = [
     "analista de dados", "analista de bi", "data analyst",
     "back end", "back-end", "backend", "mobile",
     "react", "java", "python", "react native",
+    "analista de sistemas", "analista de desenvolvimento",
+    "cientista de dados", "engenheiro de dados", "engenheira de dados",
+    "engenheira de software", "programadora",
 ]
 
 # A vaga é descartada se o título tiver QUALQUER uma destas:
@@ -36,7 +39,7 @@ TITULO_NAO_PODE_TER = [
     # tecnologias que você não quer
     "salesforce", "sap", "abap", "protheus", "advpl", "cobol", "delphi", ".net", "php", "android",
     "go", "c#", "php", "ruby", "perl", "pascal", "fortran", 
-
+    "asp.net", "golang",
     "Banco de Talentos",
 
 ]

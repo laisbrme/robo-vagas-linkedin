@@ -11,9 +11,11 @@ CACHE = Path("vagas_teste.json")
 
 
 def normalizar(texto):
-    """Minúsculas e sem acentos: 'Sênior' vira 'senior'."""
+    """Minúsculas, sem acentos, sem '(a)' e com hífen virando espaço."""
     texto = unicodedata.normalize("NFKD", texto.lower())
-    return "".join(c for c in texto if not unicodedata.combining(c))
+    texto = "".join(c for c in texto if not unicodedata.combining(c))
+    texto = re.sub(r"\((a|o)\)", "", texto)  # "Engenheiro(a)" vira "Engenheiro"
+    return texto.replace("-", " ")
 
 
 def contem(titulo, palavra):
