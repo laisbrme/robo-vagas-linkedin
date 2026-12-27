@@ -61,6 +61,10 @@ def calcular_score(r):
     if r.get("evita_tecnologia") is True or _texto(r.get("evita_tecnologia", "")) == "true":
         nota -= 30
 
+    # Vaga acima de júnior nunca é enviada, mesmo com stack alta
+    if senioridade == "acima":
+        nota = min(nota, NOTA_MINIMA - 1)
+
     return max(0, min(100, nota))
 
 
